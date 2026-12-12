@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCast · modern weather</title>
+  <!-- Font & minimal icons via unicode/emoji, no external libs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-wrapper">
+    <!-- header: brand & search -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon">⛅</span>
+        <h1>SkyCast</h1>
+      </div>
+      <div class="search-section">
+        <div class="search-box">
+          <input type="text" id="cityInput" placeholder="Enter city name…" aria-label="City name" autocomplete="off">
+          <button id="searchBtn" aria-label="Search weather">🔍</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- loading indicator -->
+    <div id="loadingIndicator" class="loading-spinner hidden" aria-hidden="true">
+      <div class="spinner"></div>
+      <p>Fetching weather…</p>
+    </div>
+
+    <!-- error banner -->
+    <div id="errorMessage" class="error-banner hidden" role="alert"></div>
+
+    <!-- current weather card -->
+    <section id="currentWeather" class="card current-card hidden">
+      <div class="current-main">
+        <div class="location-date">
+          <h2 id="cityName">—</h2>
+          <p id="currentDate" class="date-text">—</p>
+        </div>
+        <div class="temp-condition">
+          <div class="temp-block">
+            <span id="currentTemp" class="temp-large">—</span>
+            <span class="unit">°C</span>
+          </div>
+          <div class="condition-block">
+            <span id="weatherIcon" class="weather-emoji">☀️</span>
+            <span id="weatherDescription" class="condition-text">—</span>
+          </div>
+        </div>
+      </div>
+      <div class="current-details">
+        <div class="detail-item">
+          <span class="detail-label">💧 Humidity</span>
+          <span id="humidity" class="detail-value">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">💨 Wind</span>
+          <span id="windSpeed" class="detail-value">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">📊 Pressure</span>
+          <span id="pressure" class="detail-value">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">🌡️ Min / Max</span>
+          <span id="minMax" class="detail-value">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5‑day forecast -->
+    <section id="forecastSection" class="forecast-section hidden">
+      <h2 class="section-title">5‑day forecast</h2>
+      <div id="forecastContainer" class="forecast-grid"></div>
+    </section>s
+
+    <footer class="footer-note">
+      <p>Weather data by OpenWeather · Built with vanilla JS</p>
+    </footer>
+  </main>
+
+  <script src="./javascript/script.js"></script>
+</body>
+</html>
